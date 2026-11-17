@@ -1,4 +1,7 @@
 #!/bin/bash -e
+# reconfigure: no
+# reconfigure-title: XOOPS
+# reconfigure-description: Change the administrator password and site email address.
 # set xoops admin password and email
 
 . /etc/default/inithooks
