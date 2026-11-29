@@ -1,0 +1,16 @@
+--- a/include/checklogin.php
++++ b/include/checklogin.php
+@@ -99 +99,12 @@
+-    if (!empty($redirect) && !strpos($redirect, 'register')) {
++    if (XOOPS_URL === '' && !empty($redirect) && !strpos($redirect, 'register')) {
++        // With a relative site URL, redirect only to a path on this site.
++        $target = rawurldecode($redirect);
++        $parts = parse_url($target);
++        $url = '/index.php';
++        if (is_array($parts) && !isset($parts['scheme']) && !isset($parts['host'])
++            && isset($parts['path']) && str_starts_with($parts['path'], '/')
++            && !str_starts_with($parts['path'], '//') && !str_contains($target, '\\')
++            && !preg_match('/[\x00-\x1f\x7f]/', $target)) {
++            $url = $target;
++        }
++    } elseif (!empty($redirect) && !strpos($redirect, 'register')) {

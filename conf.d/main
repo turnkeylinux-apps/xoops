@@ -23,6 +23,9 @@ tar -zxf "$SRC/$COMMIT.tar.gz" -C "$SRC"
 install -d "$WEBROOT"
 cp -a "$SOURCE_DIR/htdocs/." "$WEBROOT/"
 
+# Keep login redirects on the appliance when XOOPS_URL is relative.
+patch --batch --forward -d "$WEBROOT" -p1 < /usr/local/share/turnkey-xoops/checklogin-relative.patch
+
 install -d "$XOOPS"
 mv "$WEBROOT/xoops_lib" "$XOOPS/lib"
 mv "$WEBROOT/xoops_data" "$XOOPS/data"

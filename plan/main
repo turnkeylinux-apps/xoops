@@ -2,6 +2,7 @@
 #include <turnkey/lamp>
 
 git
+patch
 php-gd
 php-cli
 php-curl
