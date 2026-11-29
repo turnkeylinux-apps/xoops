@@ -135,6 +135,17 @@ grep -Fq "XOOPS $latest" "$release_root/htdocs/include/version.php" || {
     exit 1
 }
 
+# The appliance uses a relative site URL and needs its login redirect fix.
+# Only patch the exact upstream file that the fix was reviewed against.
+login_file="$release_root/htdocs/include/checklogin.php"
+login_sha256=4f60c43d90674e26f39546ee54e522baa973f2d1f066f87ba45cf3aa687f51d9
+if [[ ! -f $login_file ]] || ! printf '%s  %s\n' "$login_sha256" "$login_file" | sha256sum --check --status; then
+    echo "The XOOPS update changes login code and needs review for TurnKey's relative site URL. No site files were changed; contact TurnKey support before upgrading." >&2
+    exit 1
+fi
+patch --batch --forward -d "$release_root/htdocs" -p1 \
+    < /usr/local/share/turnkey-xoops/checklogin-relative.patch
+
 backup_dir=/var/backups/turnkey-xoops
 backup_id=$(date -u +%Y%m%dT%H%M%SZ)
 install -d -m 0700 "$backup_dir"

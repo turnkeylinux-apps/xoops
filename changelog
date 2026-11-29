@@ -2,6 +2,8 @@ turnkey-xoops-19.1 (1) turnkey; urgency=medium
 
   * Prompt for the XOOPS administrator credentials during interactive setup.
   * Keep login redirects on the appliance when using its relative site URL.
+  * Preserve that login fix during supervised app updates, and stop for review
+    before changing the site if a future upstream release changes the login code.
 
  -- Liraz Siri <liraz@liraz.org>  Sun, 29 Nov 2026 12:00:00 +0000
 
